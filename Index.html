@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EARNTUBE INDIA - WATCH • CREATE • EARN</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f0f0f;color:#fff}
+.top{background:#ff0000;padding:12px;text-align:center;font-weight:bold;font-size:20px;position:sticky;top:0;z-index:10}
+.top small{font-size:11px;letter-spacing:2px}
+.card{background:#1c1c1c;margin:10px;padding:12px;border-radius:12px}
+button{background:#ff0000;color:#fff;border:0;padding:11px;border-radius:8px;width:100%;font-size:15px;margin-top:8px}
+button.out{background:#333}input,select,textarea{width:100%;padding:10px;margin-top:7px;border-radius:8px;border:1px solid #444;background:#111;color:#fff}
+.tabs{display:flex;gap:5px;padding:8px;overflow:auto;background:#000;position:sticky;top:52px}
+.tabs button{width:auto;padding:8px 14px;white-space:nowrap}
+.green{color:#00e676}.gold{color:gold}.hide{display:none}
+.vid{width:100%;height:200px;border-radius:10px;background:#000}
+#langScreen{position:fixed;inset:0;background:#0f0f0f;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.langBtn{background:#fff;color:#000;font-size:20px;padding:18px;margin:8px 0;font-weight:bold}
+.langBtn2{background:#ff0000;color:#fff;font-size:20px;padding:18px;margin:8px 0;font-weight:bold}
+</style>
+</head>
+<body>
+
+<!-- LAST PART : LANGUAGE SELECTION MANDATORY -->
+<div id="langScreen">
+<div style="font-size:50px">▶️</div>
+<h1 style="color:#ff0000">EARNTUBE INDIA</h1>
+<p>WATCH • CREATE • EARN</p>
+<h2>Which language do you want to use in the app?</h2>
+<p>App me kaunsi bhasha use karni hai?</p>
+<button class="langBtn" onclick="setLang('hi')">🇮🇳 हिंदी (Hindi)</button>
+<button class="langBtn2" onclick="setLang('en')">🇬🇧 English</button>
+<p style="font-size:13px;color:#aaa">You must select one language before proceeding.<br>Aage badhne ke liye ek bhasha chunna zaroori hai.</p>
+</div>
+
+<div class="top">EARNTUBE INDIA<br><small>WATCH • CREATE • EARN</small></div>
+<div class="tabs">
+<button onclick="show('home')" data-t="home">Home</button>
+<button onclick="show('clips')" data-t="clips">Clips</button>
+<button onclick="show('videos')" data-t="videos">Videos</button>
+<button onclick="show('upload')" data-t="upload">Upload</button>
+<button onclick="show('wallet')" data-t="wallet">Wallet</button>
+<button onclick="show('refer')" data-t="refer">Refer</button>
+<button onclick="show('subs')" data-t="plans">Plans</button>
+<button onclick="show('profile')" data-t="profile">Profile</button>
+<button onclick="show('admin')" data-t="admin">Admin</button>
+</div>
+
+<!-- PART 1 : HOME -->
+<div id="home" class="sec">
+<div class="card"><h3><span data-t="hello">Namaste</span> 🙏 <span id="uname">Guest</span></h3>
+<p><span data-t="langLabel">Language</span>: <b id="curLang">-</b> <button class="out" onclick="changeLang()" data-t="changeLang">Change Language</button></p>
+<p><span data-t="dailyText">Daily Login Reward</span>: <b class="gold">5 Coins</b></p>
+<button onclick="daily()" data-t="claim">Claim Daily Reward</button>
+<p><span data-t="balance">Balance</span>: <b class="green">₹<span id="bal1">0</span></b> | Coins: <b id="coin1">0</b></p>
+<p>Login: Google Email Login | Switch Account | Add Account | Logout</p></div>
+<div class="card"><input id="search" placeholder="Search Videos, Clips, Creators..." oninput="searchV()"><p id="searchRes"></p></div>
+<div class="card"><h3>🔥 <span data-t="trending">Trending Video</span></h3><iframe class="vid" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe><h4>Best Motivation Video</h4><p>Creator: Prince Official | Like, Comment, Share, Subscribe</p><button onclick="like(this)">❤️ Like +0.5 Coin</button><button class="out" onclick="comment()">💬 Comment +1 Coin</button><button class="out" onclick="watchFull()" data-t="watchEarn">Watch Full - Earn</button></div>
+<div class="card"><h3>📺 <span data-t="reco">Recommended</span></h3><p>Creator Channels | Recent Uploads | Notifications 🔔</p><button onclick="subscribe()" data-t="subsBtn">Subscribe +2 Coins</button><button class="out" onclick="share()" data-t="shareBtn">Share +5 Coins</button></div>
+</div>
+
+<!-- PART 1 : CLIPS -->
+<div id="clips" class="sec hide"><div class="card"><h3>🎬 Clips Feed (3 sec - 1 min) | 360p | No Download</h3><iframe class="vid" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe><p>Clip 1 - Comedy | Hashtags #earn #funny | Report Button</p><button onclick="earn(1,'Clip Dekha')" data-t="completeClip">Complete Clip</button><p>Viewer Progress: <span id="clipCount">0</span>/5 Clips | Creator RPM: 50 Coins / 1000 Views</p></div></div>
+
+<!-- PART 1 : VIDEOS -->
+<div id="videos" class="sec hide"><div class="card"><h3>🎥 Long Videos (1 - 5 min) | 360p | No Download</h3><iframe class="vid" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe><p>Video 1 - Vlog | Description | Hashtags | Report</p><button onclick="earn(5,'Video Dekha')" data-t="completeVideo">Complete Video</button><p>Viewer Progress: <span id="vidCount">0</span>/2 Videos | Creator RPM: 150 Coins / 1000 Views</p></div></div>
+
+<!-- PART 1 : UPLOAD -->
+<div id="upload" class="sec hide"><div class="card"><h3>⬆️ <span data-t="upload">Upload</span></h3><select id="utype"><option>Clips (3s-1min)</option><option>Videos (1min-5min)</option><option>Post - Photo / Text</option></select><input id="vlink" placeholder="Video Link Paste Karo"><input placeholder="Title"><textarea placeholder="Description"></textarea><input placeholder="Hashtags #earn"><input placeholder="Category"><input placeholder="Thumbnail"><select><option>Public</option><option>Private</option><option>Unlisted</option></select><p><label><input type="checkbox" id="own" style="width:auto"> YE VIDEO PURI TARAH SE MERA HAI, IS VIDEO KA MALIK MAI HI HU</label></p><p>Daily Upload Limit: <b>1 / Day (FANCY Free)</b> | Promote Video Option</p><button onclick="upload()" data-t="uploadBtn">Upload Video</button><p>Upload Reward: Clip 0.5 Coin, Video 1.5 Coins</p></div></div>
+
+<!-- PART 1 : WALLET -->
+<div id="wallet" class="sec hide"><div class="card"><h3>💰 <span data-t="wallet">Wallet</span></h3><p>Total Coins: <b id="coin2">0</b> | Available Coins: <b id="coin3">0</b></p><p>Converted Rupees: <b class="green">₹<span id="bal2">0</span></b> | Withdrawable: <b>₹<span id="bal3">0</span></b></p><p>25 Coins = ₹1 | Min Convert: 500 Coins | Total Earnings History Below</p><button onclick="convert()" data-t="convert">Convert Coins to ₹</button><hr><h4>Withdraw - UPI Only</h4><input id="upi" placeholder="UPI ID"><input id="wamt" placeholder="Amount ₹"><input placeholder="UPI Screenshot (if required)"><button onclick="withdraw()" data-t="withdrawBtn">Submit Withdraw Request</button><p>Status: <span id="wstatus">No Request</span> | Pending / Approved / Rejected / Paid</p><p>FANCY: Min ₹150 | Max ₹200 / Month | Monthly Withdrawal</p></div></div>
+
+<!-- PART 1 : REFER -->
+<div id="refer" class="sec hide"><div class="card"><h3>👥 Refer & Earn</h3><p>Code: <b>PRINCE123</b> | Link: earntube-india.github.io/?ref=PRINCE123</p><p>1 Refer = 20 Coins | 2 Refer = 50 Coins Total | 5 Refer = 3 Days Fancy Lite Free</p><button onclick="shareRef()" data-t="shareBtn">Share Referral Link</button><p>Referrals: <span id="refCount">0</span> | Referral History</p><button onclick="addRef()">+ Add Demo Referral (Test)</button></div></div>
+
+<!-- PART 1 : SUBSCRIPTION + PROMOTION -->
+<div id="subs" class="sec hide">
+<div class="card"><h3>FANCY - FREE</h3><p>Ads ON, 1 Upload/Day, Min Withdraw ₹150, Max ₹200, Clip 0.5, Video 1.5, Viewer: 100 Clips=5 Coins, 100 Videos=25 Coins</p><button>Current Plan</button></div>
+<div class="card"><h3>FANCY LITE - ₹49 / MONTH</h3><p>Ads ON, 2 Upload/Day, Min ₹100, Max ₹250, Withdraw 20 Days, Extra Benefits Admin Configurable</p><button onclick="buy('FANCY LITE')">Buy ₹49</button></div>
+<div class="card"><h3>FANCY BEST - ₹99 / MONTH</h3><p>Benefits Admin Panel se Configurable</p><button onclick="buy('FANCY BEST')">Buy ₹99</button></div>
+<div class="card"><h3>SUPER FANCY - ₹199 / MONTH</h3><p>Benefits Admin Panel se Configurable</p><button onclick="buy('SUPER FANCY')">Buy ₹199</button></div>
+<div class="card"><h3>🚀 Promote Video - ₹19 / 7 Days</h3><input placeholder="Select Your Video"><input placeholder="Promotion Duration"><button onclick="alert('Promotion Request Sent! Promoted views Monetization me count nahi honge.')">Promote Now</button><p>Promotion Status + History</p></div>
+</div>
+
+<!-- PART 1 : PROFILE + MONETIZATION -->
+<div id="profile" class="sec hide"><div class="card"><h3>👤 Profile</h3><input id="pname" placeholder="Apna Naam"><button onclick="saveP()" data-t="save">Save Profile</button><p><b>Creator Monetization:</b> 1 Subscriber + 15 Din Activity + 1 Hr Watch / 100 Clip Views (Promoted views count nahi honge, Self-view count nahi hoga)</p><button onclick="alert('Monetization Application - UPI + Screenshot + Channel Link - Admin Verify Karega')">Apply Monetization</button><p><b>Viewer Monetization:</b> 2 Long Videos + 5 Clips Complete Karo</p><p>Age: 12+ Only | LIVE: DISABLED | Report / Block Available</p><p><b>Settings:</b></p><button class="out" onclick="changeLang()" data-t="changeLang">Change Language / Bhasha Badlo</button></div></div>
+
+<!-- PART 1 : ADMIN -->
+<div id="admin" class="sec hide"><div class="card"><h3>🛡️ Admin Dashboard</h3><p>Total Users: 1250 | Active: 890 | Creators: 340 | Monetized: 120</p><p>Videos: 890 | Clips: 1200 | Posts: 300</p><p>Pending Withdrawals: 12 | Approved: 50 | Pending Monetization: 8</p><p>Reported Videos: 3 | Reported Users: 2 | Transactions | Referrals | Subscriptions | Promotions</p><button onclick="alert('Admin: Withdraw Approved!')">Approve Withdraw</button><button class="out" onclick="alert('Admin: Video Removed!')">Remove Reported Video</button><button class="out" onclick="alert('Admin: Account Suspended!')">Suspend Account</button></div></div>
+
+<script>
+const T={
+en:{home:"Home",clips:"Clips",videos:"Videos",upload:"Upload",wallet:"Wallet",refer:"Refer",plans:"Plans",profile:"Profile",admin:"Admin",hello:"Hello",langLabel:"Language",changeLang:"Change Language",dailyText:"Daily Login Reward",claim:"Claim Daily Reward",balance:"Balance",trending:"Trending Video",watchEarn:"Watch Full - Earn",reco:"Recommended",subsBtn:"Subscribe +2 Coins",shareBtn:"Share +5 Coins",completeClip:"Complete Clip",completeVideo:"Complete Video",uploadBtn:"Upload Video",convert:"Convert Coins to ₹",withdrawBtn:"Submit Withdraw Request",save:"Save Profile"},
+hi:{home:"होम",clips:"क्लिप्स",videos:"वीडियो",upload:"अपलोड",wallet:"वॉलेट",refer:"रेफर",plans:"प्लान",profile:"प्रोफाइल",admin:"एडमिन",hello:"नमस्ते",langLabel:"भाषा",changeLang:"भाषा बदलें",dailyText:"डेली लॉगिन रिवॉर्ड",claim:"डेली रिवॉर्ड लें",balance:"बैलेंस",trending:"ट्रेंडिंग वीडियो",watchEarn:"पूरा देखें - कमाएं",reco:"रिकमेंडेड",subsBtn:"सब्सक्राइब +2 Coins",shareBtn:"शेयर +5 Coins",completeClip:"क्लिप पूरा करें",completeVideo:"वीडियो पूरा करें",uploadBtn:"वीडियो अपलोड करें",convert:"Coins को ₹ में बदलें",withdrawBtn:"Withdraw Request भेजें",save:"प्रोफाइल सेव करें"}
+};
+let lang=localStorage.getItem('appLang')||'';
+function applyLang(){if(!lang) return; document.querySelectorAll('[data-t]').forEach(e=>{let k=e.getAttribute('data-t'); if(T[lang][k]) e.innerText=T[lang][k];}); document.getElementById('curLang').innerText= lang=='hi'?'हिंदी':'English';}
+function setLang(l){lang=l; localStorage.setItem('appLang',l); document.getElementById('langScreen').style.display='none'; applyLang(); alert(l=='hi'?'भाषा हिंदी चुन ली गई!':'Language set to English!');}
+function changeLang(){document.getElementById('langScreen').style.display='flex';}
+if(lang){document.getElementById('langScreen').style.display='none'; applyLang();}
+let coins=Number(localStorage.getItem('c')||0), bal=Number(localStorage.getItem('b')||0), clips=Number(localStorage.getItem('cl')||0), vids=Number(localStorage.getItem('vd')||0), refs=Number(localStorage.getItem('rf')||0);
+function upd(){document.querySelectorAll('#coin1,#coin2,#coin3').forEach(e=>e.innerText=coins);document.querySelectorAll('#bal1,#bal2,#bal3').forEach(e=>e.innerText=bal);document.getElementById('clipCount').innerText=clips;document.getElementById('vidCount').innerText=vids;document.getElementById('refCount').innerText=refs;localStorage.setItem('c',coins);localStorage.setItem('b',bal);localStorage.setItem('cl',clips);localStorage.setItem('vd',vids);localStorage.setItem('rf',refs);} upd();
+function show(id){document.querySelectorAll('.sec').forEach(s=>s.classList.add('hide'));document.getElementById(id).classList.remove('hide');}
+function earn(n,msg){coins+=n; if(msg.includes('Clip')) clips++; if(msg.includes('Video')) vids++; upd(); alert(msg+' - '+n+' Coins!'); if(clips>=5 && vids>=2) alert('🎉 Viewer Monetization Eligible!');}
+function like(b){coins+=0.5;upd();b.innerText='Liked ❤️ +0.5 Coin';}
+function comment(){coins+=1;upd();alert('Comment +1 Coin');}
+function subscribe(){coins+=2;upd();alert('Subscribed +2 Coins');}
+function share(){alert('Share Link Copy! Dusra user kholega tab 5 Coins milenge.');}
+function shareRef(){alert('Referral Link Share Ho Gaya!');}
+function addRef(){refs++; if(refs==1) coins+=20; if(refs==2) coins+=30; if(refs==5) alert('3 Days Fancy Lite Free!'); upd(); alert('Referral Success!');}
+function daily(){let d=new Date().toDateString(); if(localStorage.getItem('d')==d) return alert('Aaj ka reward le liya hai!'); localStorage.setItem('d',d); coins+=5; upd(); alert('Daily Login +5 Coins!');}
+function upload(){if(!document.getElementById('own').checked) return alert('Pehle Owner Declaration Tick Karo!'); coins+=1.5; upd(); alert('Upload Success! +1.5 Coins');}
+function convert(){if(coins<500) return alert('Min 500 Coins Chahiye!'); let rs=Math.floor(coins/25); bal+=rs; coins=coins%25; upd(); alert('Converted! ₹'+rs);}
+function withdraw(){let a=document.getElementById('wamt').value; if(!a) return alert('Amount Likho'); document.getElementById('wstatus').innerText='Pending - Admin Verify Karega'; alert('Withdraw Request Sent!');}
+function buy(p){alert(p+' - Payment Verify hone ke baad Active hoga.');}
+function saveP(){document.getElementById('uname').innerText=document.getElementById('pname').value||'Guest'; alert('Profile Saved!');}
+function watchFull(){earn(2,'Video Dekha');}
+function searchV(){document.getElementById('searchRes').innerText='Search: '+document.getElementById('search').value+' - Videos, Clips, Creators';}
+</script>
+</body>
+</html>
